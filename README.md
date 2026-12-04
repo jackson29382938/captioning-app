@@ -2,6 +2,8 @@
 
 A local English caption console for technical talks. The Mac captures audio, runs local Whisper, and serves a read-only caption display to one Chromebook browser over a private LAN. A wired display and a prerecorded smoke test are included.
 
+See the [full operator workflow](docs/operator-workflow.md) for setup, rehearsal, live capture, Chromebook pairing, exports, and pilot verification.
+
 ## Start on the Apple Silicon Mac
 
 Install native arm64 Python 3.12, then run:
