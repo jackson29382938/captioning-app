@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Captioning · Display</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body data-page="viewer" class="viewer">
+  <header class="top">
+    <span class="brand"><span class="logo" aria-hidden="true">▮▯▮</span> Captioning</span>
+    <span class="chip" id="feed-state" data-state="idle" role="status"><i></i> Waiting for captions</span>
+  </header>
+  <main class="display" id="display" data-size="3">
+    <div class="display-heading">
+      <div><h1>Caption display</h1><p id="source-label"></p></div>
+      <div class="display-tools" aria-label="Display settings">
+        <label class="inline-label" for="size">Text size</label>
+        <select id="size"><option value="1">Small</option><option value="2">Medium</option><option value="3" selected>Large</option><option value="4">Extra large</option><option value="5">Largest</option></select>
+        <button id="contrast" class="button quiet" type="button" aria-pressed="false">High contrast</button>
+        <button class="button quiet" id="follow" type="button" aria-pressed="false">Pause scroll</button>
+        <button class="button quiet" id="fullscreen" type="button" aria-pressed="false">Full screen</button>
+      </div>
+    </div>
+    <p class="notice" id="viewer-note" hidden></p>
+    <div class="transcript" id="transcript" tabindex="0" aria-label="Finalized captions">
+      <div class="empty" id="empty"><span aria-hidden="true">▤</span><strong>Waiting for captions</strong></div>
+      <ol class="captions" id="lines"></ol>
+    </div>
+    <div class="draft" id="draft" hidden><span>Tentative</span><p id="draft-text"></p></div>
+    <label class="check announcements"><input type="checkbox" id="announce"> Announce finalized captions</label>
+    <div class="sr-only" id="reader"></div>
+  </main>
+</body>
+</html>

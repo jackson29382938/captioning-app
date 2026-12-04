@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+*.pem
+*.key
+local-model.json
+measurements/

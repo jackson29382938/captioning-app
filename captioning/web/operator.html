@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Captioning · Operator</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body data-page="operator">
+  <header class="top">
+    <a class="brand" href="/"> <span class="logo" aria-hidden="true">▮▯▮</span> Captioning</a>
+    <div class="top-actions">
+      <span class="local"><i></i> Local workspace</span>
+      <a class="button quiet" href="/display" target="_blank" rel="noopener">Open wired display</a>
+    </div>
+  </header>
+  <main class="operator">
+    <div class="intro">
+      <div><h1>Caption console</h1><p>Run a rehearsal or capture a talk for a paired display.</p></div>
+      <span class="chip" id="operator-state" data-state="idle"><i></i> Standby</span>
+    </div>
+    <p id="error" class="notice" role="alert" hidden></p>
+    <section class="metrics" aria-label="Session metrics">
+      <div><span>Decoder</span><strong id="model">Loading…</strong><small id="backend"></small></div>
+      <div><span>Queue delay</span><strong id="backlog">—</strong><small id="decode-time">Awaiting audio</small></div>
+      <div><span>Paired display</span><strong id="viewers">0 / 1</strong><small id="network">Checking network</small></div>
+      <div><span>Elapsed audio</span><strong id="elapsed">00:00</strong><small id="drops">0.0 s flagged</small></div>
+    </section>
+    <div class="dashboard">
+      <div class="sidebar">
+        <section class="card control">
+          <div class="heading"><h2>Audio source</h2><button id="refresh" class="icon" type="button" title="Refresh input devices" aria-label="Refresh input devices">↻</button></div>
+          <fieldset class="modes">
+            <legend class="sr-only">Input mode</legend>
+            <label><input type="radio" name="mode" value="replay" checked><span>Prerecorded replay</span></label>
+            <label><input type="radio" name="mode" value="microphone"><span>Microphone</span></label>
+          </fieldset>
+          <p class="hint" id="source-note">A short synthetic technical talk plays at normal speed.</p>
+          <div id="device-panel" hidden>
+            <label class="field" for="device">Input device</label>
+            <select id="device"></select>
+            <button id="meter" class="button quiet" type="button">Check input</button>
+          </div>
+          <div class="level-row"><label for="level">Input level</label><span id="level-text">—</span></div>
+          <meter id="level" min="0" max="1" low="0.12" high="0.86" optimum="0.55" value="0">0</meter>
+          <label class="check"><input id="record" type="checkbox"> Save a research recording</label>
+          <button class="button primary" type="button" id="start">Start replay <span aria-hidden="true">▸</span></button>
+          <button class="button stop" type="button" id="stop" hidden>Stop capture <span aria-hidden="true">■</span></button>
+          <div id="tail" class="tail" hidden>
+            <p>The audio input is released. Choose what to do with the last buffered words.</p>
+            <button class="button primary" id="keep" type="button">Finalize tail</button>
+            <button class="button quiet" id="discard" type="button">Discard tail</button>
+          </div>
+        </section>
+        <section class="card control">
+          <div class="heading"><h2>Pair a display</h2><span class="glyph" aria-hidden="true">⇄</span></div>
+          <p class="hint" id="pair-note">Start a session to create a temporary viewer link.</p>
+          <button class="button quiet" id="pair" type="button" disabled>Create viewer link</button>
+          <div id="pair-details" hidden>
+            <img id="qr" width="138" height="138" alt="QR code for the temporary viewer link">
+            <label class="field" for="pair-link">Viewer link</label>
+            <input id="pair-link" type="text" readonly spellcheck="false">
+            <button id="copy" type="button" class="button quiet">Copy link</button>
+          </div>
+        </section>
+      </div>
+      <section class="card monitor" aria-labelledby="console-caption-title">
+        <div class="heading"><div><h2 id="console-caption-title">Caption monitor</h2><p class="hint" id="source-label">Waiting for a session</p></div>
+          <button class="button quiet compact" id="follow" type="button" aria-pressed="false">Pause scroll</button>
+        </div>
+        <div class="transcript" id="transcript" tabindex="0" aria-label="Finalized captions">
+          <div class="empty" id="empty"><span aria-hidden="true">▤</span><strong>Ready when you are</strong><p>Start a replay to see finalized captions here.</p></div>
+          <ol id="lines" class="captions"></ol>
+        </div>
+        <div class="draft" id="draft" hidden><span>Tentative</span><p id="draft-text"></p></div>
+        <div class="footer-actions">
+          <a class="button quiet compact" id="txt" href="/export.txt" download hidden>Download TXT</a>
+          <a class="button quiet compact" id="vtt" href="/export.vtt" download hidden>Download WebVTT</a>
+          <a class="button quiet compact" id="wav" href="/recording.wav" download hidden>Download WAV</a>
+          <button class="button quiet compact" id="clear" type="button" disabled>Clear session</button>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

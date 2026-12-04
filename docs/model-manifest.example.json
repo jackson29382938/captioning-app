@@ -1,0 +1,18 @@
+{
+  "directory": "/path/to/verified/large-v3",
+  "model": "large-v3",
+  "revision": "record the lab's actual pinned revision",
+  "device": "mps",
+  "compute_type": "float16",
+  "versions": {
+    "faster-whisper": "1.2.1",
+    "ctranslate2": "4.9.1"
+  },
+  "files": {
+    "config.json": "generate SHA-256 with pin-model",
+    "model.bin": "generate SHA-256 with pin-model",
+    "preprocessor_config.json": "generate SHA-256 with pin-model",
+    "tokenizer.json": "generate SHA-256 with pin-model",
+    "vocabulary.json": "generate SHA-256 with pin-model"
+  }
+}

@@ -1,0 +1,6 @@
+The microphone is connected. This is a local caption check.
+Today we will trace a packet through a network switch.
+A bounded queue prevents a slow consumer from using all available memory.
+The decoder processes overlapping windows and revises recent words.
+After a network interruption the viewer resumes from its last event.
+This completes the caption rehearsal.

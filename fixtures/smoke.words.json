@@ -1,0 +1,287 @@
+[
+  {
+    "start": 1.0,
+    "end": 1.2531,
+    "text": "The"
+  },
+  {
+    "start": 1.2531,
+    "end": 2.097,
+    "text": "microphone"
+  },
+  {
+    "start": 2.097,
+    "end": 2.2657,
+    "text": "is"
+  },
+  {
+    "start": 2.2657,
+    "end": 3.0252,
+    "text": "connected."
+  },
+  {
+    "start": 3.0252,
+    "end": 3.3627,
+    "text": "This"
+  },
+  {
+    "start": 3.3627,
+    "end": 3.5315,
+    "text": "is"
+  },
+  {
+    "start": 3.5315,
+    "end": 3.7002,
+    "text": "a"
+  },
+  {
+    "start": 3.7002,
+    "end": 4.1222,
+    "text": "local"
+  },
+  {
+    "start": 4.1222,
+    "end": 4.7128,
+    "text": "caption"
+  },
+  {
+    "start": 4.7128,
+    "end": 5.1348,
+    "text": "check."
+  },
+  {
+    "start": 5.6348,
+    "end": 5.9826,
+    "text": "Today"
+  },
+  {
+    "start": 5.9826,
+    "end": 6.1217,
+    "text": "we"
+  },
+  {
+    "start": 6.1217,
+    "end": 6.4,
+    "text": "will"
+  },
+  {
+    "start": 6.4,
+    "end": 6.7479,
+    "text": "trace"
+  },
+  {
+    "start": 6.7479,
+    "end": 6.887,
+    "text": "a"
+  },
+  {
+    "start": 6.887,
+    "end": 7.3044,
+    "text": "packet"
+  },
+  {
+    "start": 7.3044,
+    "end": 7.7914,
+    "text": "through"
+  },
+  {
+    "start": 7.7914,
+    "end": 7.9306,
+    "text": "a"
+  },
+  {
+    "start": 7.9306,
+    "end": 8.4176,
+    "text": "network"
+  },
+  {
+    "start": 8.4176,
+    "end": 8.835,
+    "text": "switch."
+  },
+  {
+    "start": 9.335,
+    "end": 9.4748,
+    "text": "A"
+  },
+  {
+    "start": 9.4748,
+    "end": 9.9641,
+    "text": "bounded"
+  },
+  {
+    "start": 9.9641,
+    "end": 10.3136,
+    "text": "queue"
+  },
+  {
+    "start": 10.3136,
+    "end": 10.8728,
+    "text": "prevents"
+  },
+  {
+    "start": 10.8728,
+    "end": 11.0126,
+    "text": "a"
+  },
+  {
+    "start": 11.0126,
+    "end": 11.2922,
+    "text": "slow"
+  },
+  {
+    "start": 11.2922,
+    "end": 11.8514,
+    "text": "consumer"
+  },
+  {
+    "start": 11.8514,
+    "end": 12.131,
+    "text": "from"
+  },
+  {
+    "start": 12.131,
+    "end": 12.4804,
+    "text": "using"
+  },
+  {
+    "start": 12.4804,
+    "end": 12.6901,
+    "text": "all"
+  },
+  {
+    "start": 12.6901,
+    "end": 13.3192,
+    "text": "available"
+  },
+  {
+    "start": 13.3192,
+    "end": 13.7386,
+    "text": "memory."
+  },
+  {
+    "start": 14.2386,
+    "end": 14.4577,
+    "text": "The"
+  },
+  {
+    "start": 14.4577,
+    "end": 14.9689,
+    "text": "decoder"
+  },
+  {
+    "start": 14.9689,
+    "end": 15.6262,
+    "text": "processes"
+  },
+  {
+    "start": 15.6262,
+    "end": 16.4295,
+    "text": "overlapping"
+  },
+  {
+    "start": 16.4295,
+    "end": 16.9407,
+    "text": "windows"
+  },
+  {
+    "start": 16.9407,
+    "end": 17.1598,
+    "text": "and"
+  },
+  {
+    "start": 17.1598,
+    "end": 17.671,
+    "text": "revises"
+  },
+  {
+    "start": 17.671,
+    "end": 18.1092,
+    "text": "recent"
+  },
+  {
+    "start": 18.1092,
+    "end": 18.4744,
+    "text": "words."
+  },
+  {
+    "start": 18.9744,
+    "end": 19.3194,
+    "text": "After"
+  },
+  {
+    "start": 19.3194,
+    "end": 19.4574,
+    "text": "a"
+  },
+  {
+    "start": 19.4574,
+    "end": 19.9405,
+    "text": "network"
+  },
+  {
+    "start": 19.9405,
+    "end": 20.7686,
+    "text": "interruption"
+  },
+  {
+    "start": 20.7686,
+    "end": 20.9756,
+    "text": "the"
+  },
+  {
+    "start": 20.9756,
+    "end": 21.3897,
+    "text": "viewer"
+  },
+  {
+    "start": 21.3897,
+    "end": 21.8727,
+    "text": "resumes"
+  },
+  {
+    "start": 21.8727,
+    "end": 22.1488,
+    "text": "from"
+  },
+  {
+    "start": 22.1488,
+    "end": 22.3558,
+    "text": "its"
+  },
+  {
+    "start": 22.3558,
+    "end": 22.6318,
+    "text": "last"
+  },
+  {
+    "start": 22.6318,
+    "end": 22.9769,
+    "text": "event."
+  },
+  {
+    "start": 23.4769,
+    "end": 23.7778,
+    "text": "This"
+  },
+  {
+    "start": 23.7778,
+    "end": 24.4549,
+    "text": "completes"
+  },
+  {
+    "start": 24.4549,
+    "end": 24.6806,
+    "text": "the"
+  },
+  {
+    "start": 24.6806,
+    "end": 25.2072,
+    "text": "caption"
+  },
+  {
+    "start": 25.2072,
+    "end": 25.8843,
+    "text": "rehearsal."
+  }
+]
