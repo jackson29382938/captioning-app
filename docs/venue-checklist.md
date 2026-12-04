@@ -17,4 +17,4 @@
 **After the event**
 
 - Stop capture. After the input is released, choose **Finalize tail** or **Discard tail**.
-- Download only the approved exports. Clear the session once the operator and accessibility lead have finished with the display. Store any approved research files in the lab’s restricted location.
+- Download only the approved exports. Clear the session once the operator and accessibility lead have finished with the display, and confirm the connected display clears. Close the display tab on the Chromebook. Store any approved research files in the lab’s restricted location.

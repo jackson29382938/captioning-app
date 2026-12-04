@@ -1,18 +1,42 @@
 import http.client
 import json
+import tempfile
 import threading
 import time
 import unittest
+import wave
+from pathlib import Path
 
 import numpy as np
 
-from captioning.decode import FIXTURES, RATE, FixtureDecoder, Stitcher, Word
+from captioning.decode import FIXTURES, RATE, FixtureDecoder, Stitcher, Word, describe_model
 from captioning.server import App, Server
 from captioning.session import MAX_AUDIO, Session
 from captioning.source import read_wav
 
 
 class Stitching(unittest.TestCase):
+    def test_model_manifest_hashes_an_optional_preprocessor_when_present(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory)
+            required = {"config.json", "model.bin", "tokenizer.json", "vocabulary.txt"}
+            for name in required:
+                (path / name).write_text("model file")
+            self.assertEqual(describe_model(path).keys(), required)
+            (path / "preprocessor_config.json").write_text("{}")
+            self.assertEqual(describe_model(path).keys(), required | {"preprocessor_config.json"})
+
+    def test_invalid_and_empty_replays_fail_before_capture(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "replay.wav"
+            path.write_bytes(b"not a WAV")
+            with self.assertRaisesRegex(ValueError, "16 kHz mono"):
+                next(read_wav(path))
+            with wave.open(str(path), "wb") as output:
+                output.setparams((1, 2, RATE, 0, "NONE", "not compressed"))
+            with self.assertRaisesRegex(ValueError, "has no audio"):
+                next(read_wav(path))
+
     def test_jitter_cannot_repeat_the_commit_and_an_actual_repeat_can(self):
         stitch = Stitcher(holdback=1.0)
         words = [Word(0.55, 0.9, "go"), Word(1.2, 1.45, "there")]
@@ -82,7 +106,8 @@ class Transport(unittest.TestCase):
         self.app.action("start", {"mode": "replay"})
 
     def tearDown(self):
-        self.app.session.stop_input.set()
+        if self.app.session:
+            self.app.session.stop_input.set()
 
     def response(self, server, path, method="GET", body=None, **headers):
         conn = http.client.HTTPConnection("127.0.0.1", server.server_port, timeout=4)
@@ -162,6 +187,11 @@ class Transport(unittest.TestCase):
         denied.read()
         _, export = self.response(self.operator, "/export.txt")
         self.assertEqual(export.read().decode().splitlines(), ["First", "Second"])
+        self.app.action("clear", {})
+        while event := self.event(fresh):
+            if event.get("data", {}).get("type") == "revoked":
+                break
+        self.assertEqual(event.get("data", {}).get("type"), "revoked")
 
     def test_old_cursor_and_expired_ticket(self):
         session = self.app.session

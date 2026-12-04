@@ -13,9 +13,9 @@ Install native arm64 Python 3.12, then run:
 
 Open **http://127.0.0.1:3000** on the Mac and select **Start replay**. This uses synthetic speech and scripted timing to check transport and exports. **Open wired display** opens the caption display on the Mac. The same smoke test works on Linux with `python3 -m venv .venv` and `.venv/bin/pip install -r requirements-demo.txt`.
 
-### Verify the existing model
+### Prepare a local Whisper model
 
-Generate a local manifest from the lab’s known CTranslate2 model directory. Record its actual revision and check the generated SHA-256 values against the lab’s trusted model copy before using it on the pilot. Keep this manifest private.
+Use the lab’s verified CTranslate2 copy if it is already available. The [model setup guide](docs/models.md) gives exact download revisions and publisher checksums for a fresh installation. Keep the generated manifest local to the host.
 
 ```sh
 .venv/bin/python -m captioning.server pin-model /path/to/verified/large-v3 \
@@ -23,7 +23,7 @@ Generate a local manifest from the lab’s known CTranslate2 model directory. Re
 .venv/bin/python -m captioning.server serve --manifest local-model.json
 ```
 
-The app checks model files, faster-whisper 1.2.1, CTranslate2 4.9.1, and the actual device and precision before warming up. It fails at launch if the pinned backend cannot run. If the study uses a separate experimental build, run using that known environment with the captioning dependencies installed. Grant microphone access in macOS to the terminal running the host. Windows and Intel Macs can use the viewer after compatibility testing.
+The app checks model files, faster-whisper 1.2.1, CTranslate2 4.9.1, and the actual device and precision before warming up. It fails at launch if the pinned backend cannot run. Grant microphone access in macOS to the terminal running the host. Windows and Intel Macs can use the viewer after compatibility testing.
 
 Choose **Microphone**, select the input and check the level. Stop checking the input before a new check or start capture directly. **Stop capture** releases the device before you decide whether to finalize the buffered tail. Download TXT and WebVTT after capture. The optional research recording spools a temporary local WAV and makes it available for download after the source is released. Clear the session to delete the temporary copy and clear the captions. Keep recording off unless approved.
 
@@ -42,7 +42,7 @@ For local Whisper on a LAN, include the verified manifest and a certificate the 
   --viewer-bind YOUR_MAC_LAN_IP --cert /path/to/chain.pem --key /path/to/key.pem
 ```
 
-Start a session and choose **Create viewer link**. Copy the temporary link to Chrome on the Chromebook or open it using the QR code. The link pairs one browser for up to 45 minutes from issuance. Replace it if the browser changes or the viewing window expires. The active display retains its final captions when the session ends. Reloading after the session requires a new active session and credential. Use full screen, text size, contrast, pause and optional announcements from the display toolbar.
+Start a session and choose **Create viewer link**. Copy the temporary link to Chrome on the Chromebook or open it using the QR code. The link pairs one browser for up to 45 minutes from issuance. Replace it if the browser changes or the viewing window expires. The connected display retains its final captions when the session ends. **Clear session** clears captions on the connected display. Reloading after the session requires a new active session and credential. Use full screen, text size, contrast, pause and optional announcements from the display toolbar.
 
 ### Use a consented replay clip
 

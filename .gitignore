@@ -4,5 +4,5 @@ __pycache__/
 .DS_Store
 *.pem
 *.key
-local-model.json
+local-model*.json
 measurements/

@@ -113,6 +113,10 @@ function connect() {
 
   function reconnecting() {
     if (closed || operator) return;
+    if (!wired && renderedState === "finished") {
+      if (stream.readyState === EventSource.CLOSED) close();
+      return;
+    }
     if (!wired && stream.readyState === EventSource.CLOSED) {
       close();
       feed("unpaired");
@@ -158,7 +162,6 @@ function connect() {
       if (event.line) appendLine(event.line, true);
       if (event.type === "status") feed(event.state);
     }
-    if (!operator && !wired && renderedState === "finished") close();
   };
   stream.onerror = reconnecting;
   if (!operator) {

@@ -17,7 +17,7 @@ import qrcode.image.svg
 
 from .decode import FIXTURES, RATE, FixtureDecoder, WhisperDecoder, describe_model
 from .session import Session
-from .source import devices, microphone, replay
+from .source import devices, microphone, open_replay, replay
 
 WEB = Path(__file__).with_name("web")
 ASSETS = {"/style.css", "/app.js"}
@@ -358,8 +358,6 @@ class Handler(BaseHTTPRequestHandler):
                     cursor = f"{item['id']}:{item['sequence']}"
                     self.event(item, cursor)
                 self.event({"type": "heartbeat", "state": state})
-                if not operator and state == "finished":
-                    return
                 with session.changed:
                     if not items or session.sequence == items[-1]["sequence"]:
                         session.changed.wait(timeout=HEARTBEAT)
@@ -438,9 +436,12 @@ def main():
         if args.manifest and not tls and not ip.is_loopback:
             parser.error("A trusted certificate and key are required for networked live inference. "
                          "Use the wired display, or use the synthetic fixture for the HTTP rehearsal.")
-        scheme = "https" if tls else "http"
-        viewer_origin = f"{scheme}://{ip}:{args.viewer_port}"
+        scheme, default_port = ("https", 443) if tls else ("http", 80)
+        port_suffix = "" if args.viewer_port == default_port else f":{args.viewer_port}"
+        viewer_origin = f"{scheme}://{ip}{port_suffix}"
     try:
+        with open_replay(args.replay):
+            pass
         print("Preparing local decoder…", flush=True)
         decoder = WhisperDecoder(args.manifest) if args.manifest else FixtureDecoder()
         app = App(decoder, args.replay, viewer_origin)

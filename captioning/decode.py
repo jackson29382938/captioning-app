@@ -73,7 +73,8 @@ def describe_model(directory):
     for file in sorted(directory.iterdir()):
         if file.is_file() and not file.name.startswith("."):
             files[file.name] = sha256(file)
-    required = {"model.bin", "config.json", "tokenizer.json", "preprocessor_config.json"}
+    # Some publisher conversions use faster-whisper's default 80-mel extractor.
+    required = {"model.bin", "config.json", "tokenizer.json"}
     if not required <= files.keys() or not any(name.startswith("vocabulary.") for name in files):
         raise ValueError("Model directory needs weights, configuration, tokenizer, and vocabulary.")
     return files

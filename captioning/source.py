@@ -2,6 +2,7 @@ import queue
 import threading
 import time
 import wave
+from contextlib import contextmanager
 
 import numpy as np
 import soxr
@@ -24,10 +25,22 @@ def devices():
         return [], "PortAudio is unavailable. The prerecorded replay is ready to use."
 
 
+@contextmanager
+def open_replay(path):
+    format_error = "Replay needs a 16 kHz mono 16-bit PCM WAV."
+    try:
+        with wave.open(str(path), "rb") as wav:
+            if (wav.getnchannels(), wav.getsampwidth(), wav.getframerate()) != (1, 2, RATE):
+                raise ValueError(format_error)
+            if not wav.getnframes():
+                raise ValueError("The replay WAV has no audio.")
+            yield wav
+    except (EOFError, wave.Error) as exc:
+        raise ValueError(format_error) from exc
+
+
 def read_wav(path):
-    with wave.open(str(path), "rb") as wav:
-        if wav.getnchannels() != 1 or wav.getsampwidth() != 2 or wav.getframerate() != RATE:
-            raise ValueError("Replay needs a 16 kHz mono 16-bit PCM WAV.")
+    with open_replay(path) as wav:
         while data := wav.readframes(round(REPLAY_WINDOW * RATE)):
             yield np.frombuffer(data, dtype="<i2").astype(np.float32) / 32768
 
